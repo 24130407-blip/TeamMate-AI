@@ -1,0 +1,21 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function image() {
+      return request.resource != null && request.resource.size <= 5 * 1024 * 1024
+          && request.resource.contentType.matches('image/(jpeg|png|webp)');
+    }
+    // Private upload staging. Shared objects are readable only through the authenticated function.
+    match /incoming/{uid}/{upload} {
+      allow create: if request.auth != null && request.auth.uid == uid
+        && upload.matches('[a-zA-Z0-9_-]{8,100}') && request.resource.size > 0
+        && request.resource.size <= 20 * 1024 * 1024
+        && request.resource.contentType == 'application/octet-stream';
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+    match /avatars/{uid}/{file} {
+      allow write: if request.auth != null && request.auth.uid == uid && image();
+      allow read: if request.auth != null;
+    }
+  }
+}

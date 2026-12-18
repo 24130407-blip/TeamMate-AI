@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // All mutations and scoped queries use authenticated callable Functions.
+    match /users/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+    }
+    // Streams only carry change counters. Functions return permission-filtered data.
+    match /teams/{team}/live/changes {
+      allow get: if request.auth != null && exists(/databases/$(database)/documents/teams/$(team)/team_members/$(request.auth.uid));
+    }
+    match /users/{uid}/live/changes {
+      allow get: if request.auth != null && request.auth.uid == uid;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

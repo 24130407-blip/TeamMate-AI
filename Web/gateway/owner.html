@@ -1,0 +1,28 @@
+<!doctype html><html lang="vi">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quản lý chia sẻ · TeamMate AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:#172b4d;font:16px/1.5 system-ui,sans-serif}
+main{max-width:825px;margin:auto;padding:32px 20px}header,section,.flex{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{margin-bottom:32px}strong{font-size:20px;letter-spacing:-.5px}strong span{padding:5px 10px;background:#635bff;color:white;border-radius:12px;margin-right:10px}
+small{display:block;color:#54627d;font-size:14px}
+h1{font-size:clamp(24px,4vw,31px);letter-spacing:-.8px;margin:0 0 6px}p{margin:6px 0 16px}h2{font-size:18px;margin:26px 0 5px}
+article{border-radius:22px;padding:22px;background:white;border:1px solid #dee4f4;margin-top:20px}
+a{color:#3930c1;font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+button{cursor:pointer;font:600 14px system-ui;border-radius:12px;padding:11px 13px;border:0;color:#453dc2;background:#eeedff}button:hover{filter:brightness(.95)}
+button.primary{background:#5650ee;color:white}button.danger{color:#b52138;background:#fdebef}
+button:disabled{opacity:.5;cursor:default}section{padding:16px 0;border-top:1px solid #e5e8f1}section:first-child{border:0}section:last-child{padding-bottom:0}
+code{font-size:15px;overflow-wrap:anywhere}#list{padding-top:4px}#state{font-weight:650;color:#08784d}#feedback{min-height:25px;color:#4638cf}
+</style>
+<main><header><strong><span>✓</span>TeamMate AI</strong><small>Quản lý trên laptop của Bảo</small></header>
+<h1>Cho nhóm dùng chung</h1>
+<p>Giữ laptop thức, có mạng và máy chủ đang chạy. Chỉ gửi mỗi bạn đường dẫn và mã của chính bạn ấy.</p>
+<article><div class="flex"><div id="state">Đang kiểm tra kết nối…</div><small id="expires"></small></div>
+<p><a id="url" rel="noopener noreferrer" target="_blank"></a></p>
+<div class="flex"><button class="primary" id="copy" disabled>Sao chép đường dẫn</button><a href="http://127.0.0.1:18781/" target="_blank" rel="noopener">Mở trên laptop ↗</a></div></article>
+<h2>Mã riêng cho 4 người</h2>
+<small>Chọn “Sao chép lời mời” để gửi riêng qua Zalo. Đổi mã sẽ đăng xuất người đó. Không gửi ảnh trang này vào nhóm.</small>
+<article id="list"></article>
+<p id="feedback" role="status"></p>
+<div class="flex"><small>Khi tắt, mọi mã và đường dẫn hết hiệu lực.</small><button class="danger" id="stop">Tắt chia sẻ</button></div>
+</main><script src="/panel.js"></script></html>
